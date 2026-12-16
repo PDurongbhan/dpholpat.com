@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pholpat Durongbhan</title>
-<meta name="description" content="Pholpat (Big) Durongbhan, JSPS International Research Fellow at Kyushu University. I build validated imaging and machine-learning pipelines that recover gold-standard readouts from data any laboratory can acquire.">
+<meta name="description" content="Pholpat (Big) Durongbhan, JSPS International Research Fellow at Kyushu University. Imaging and artificial intelligence can now produce measurements of almost anything. My research asks which of them are trustworthy.">
 <link rel="canonical" href="https://dpholpat.com/">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Pholpat Durongbhan">
-<meta property="og:description" content="Validated imaging and machine-learning pipelines that recover gold-standard readouts from data any laboratory can acquire.">
+<meta property="og:description" content="Imaging and artificial intelligence can now produce measurements of almost anything. My research asks which of them are trustworthy.">
 <meta property="og:url" content="https://dpholpat.com/">
 <meta property="og:image" content="https://dpholpat.com/og.png">
 <meta property="og:image:width" content="1200">
@@ -48,7 +48,7 @@
 }
 </script>
 <style>
-/* Layout: a specimen sheet. Name, thesis and links on the left with Fig. 1 (routine image vs gold standard) on the right; below, one reading column of year-keyed lists beside section names. */
+/* Layout: a specimen sheet. Name, thesis and links on the left with Fig. 1 (routine image vs the measurement it is tested against) on the right; below, one reading column of year-keyed lists beside section names. */
 :root {
   /* Palette from an H&E slide: glass, hematoxylin, eosin */
   --slide: #F4F5F9;
@@ -298,6 +298,11 @@ footer p { margin: 0; max-width: 46rem; }
 .block > .fig-lines { grid-column: 1 / -1; margin-block: 0.75rem 0.5rem; }
 .body > p { margin: 0; max-width: 40em; }
 .note { font-family: var(--font-display); font-size: 0.875rem; line-height: 1.5; color: var(--ink-2); }
+.intro { max-width: 40em; }
+.intro p { margin: 0; }
+.intro ol { margin: 0.625rem 0; padding-left: 1.5em; }
+.intro li + li { margin-top: 0.25rem; }
+.nw { white-space: nowrap; }
 
 .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
 .rows > li { display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); gap: 0 1.25rem; }
@@ -384,7 +389,7 @@ footer {
       <p class="kana" lang="ja">ドゥロンバン ポルパット</p>
     </div>
     <p class="role"><strong>JSPS International Research Fellow, Kyushu University</strong><span>Biothermal Engineering Laboratory, Fukuoka, Japan.</span><span>Also affiliated with the University of Melbourne.</span><span>Everyone calls me Big.</span></p>
-    <p class="thesis">I make scarce, destructive, or equipment-bound measurements accessible. I build validated imaging and machine-learning pipelines that recover gold-standard readouts from data any laboratory can acquire, and I hold each surrogate to the standard it replaces.</p>
+    <p class="thesis">Imaging and artificial intelligence can now produce measurements of almost anything. My research asks which of them are trustworthy. I build pipelines that recover scarce or destructive measurements from routine images, and the tests that decide whether to believe them.</p>
     <ul class="links" aria-label="Contact and profiles">
       <li><a href="#contact">Email</a></li>
       <li><a href="https://www.dropbox.com/scl/fi/erno4ocvmw9lyqjrreou9/DPholpat_WebCV.pdf?rlkey=srcbr86rx75jzb7bf3vrpu8n7&amp;dl=1">CV (PDF)</a></li>
@@ -403,15 +408,15 @@ footer {
       <button type="button" role="tab" id="tab-joint" aria-selected="false" aria-controls="aggregate" data-scene="joint" tabindex="-1">Joint</button>
       <button type="button" role="tab" id="tab-eeg" aria-selected="false" aria-controls="aggregate" data-scene="eeg" tabindex="-1">EEG</button>
     </div>
-    <div class="fig-labels" aria-hidden="true"><span id="fig-label-l">Routine image</span><span id="fig-label-r">Gold standard</span></div>
+    <div class="fig-labels" aria-hidden="true"><span id="fig-label-l">Brightfield image</span><span id="fig-label-r">Stained section</span></div>
     <div class="fig-frame">
-      <canvas id="aggregate" width="600" height="600" role="img" aria-label="Schematic of a cell aggregate about 500 micrometres across. Left of the divider is a routine brightfield image; right of the divider is the stained section it stands in for. A scale bar marks 100 micrometres."></canvas>
+      <canvas id="aggregate" width="600" height="600" role="img" aria-label="Schematic of a cell aggregate about 500 micrometres across. Left of the divider is a routine brightfield image; right of the divider is the stained section of the same aggregate. A scale bar marks 100 micrometres."></canvas>
     </div>
     <label class="sr-only" for="split">Divider between the two views</label>
     <input type="range" id="split" min="0" max="100" value="50">
-    <figcaption data-scene="aggregate"><b>Fig. 1.</b> A cell aggregate about 500&nbsp;µm across, drawn as a routine brightfield image (left) and as the stained section it stands in for (right). My pipelines aim to read the right from the left without cutting anything. Drag the divider to compare. Schematic, not data.</figcaption>
-    <figcaption data-scene="joint" hidden><b>Fig. 1.</b> A mouse joint cross-section about 0.7&nbsp;mm wide, drawn as a microCT slice (left) and as the tissue map a segmentation pipeline reads from it (right): cartilage, calcified cartilage, subchondral bone plate, trabecular bone and marrow. The map is where the numbers come from: cartilage and plate thickness, trabecular separation. Drag the divider to compare. Schematic, not data.</figcaption>
-    <figcaption data-scene="eeg" hidden><b>Fig. 1.</b> Eight channels of resting EEG over four seconds, drawn as raw traces (left) and as the time-frequency map each channel becomes (right), from 1&nbsp;Hz at the bottom of each strip to 30&nbsp;Hz at the top. Alpha near 10&nbsp;Hz is strongest at the back of the head; blinks are the slow bursts at the front. My dementia classifiers read their features from maps like these. Drag the divider to compare. Schematic, not data.</figcaption>
+    <figcaption data-scene="aggregate"><b>Fig. 1.</b> A cell aggregate about 500&nbsp;µm across, drawn as a routine brightfield image (left) and as its stained section (right). I test how much of the right the left really holds, and whether a prediction is read from the image or filled in from training. Drag the divider to compare. Schematic, not data.</figcaption>
+    <figcaption data-scene="joint" hidden><b>Fig. 1.</b> A mouse joint cross-section about 0.7&nbsp;mm wide, drawn as a microCT slice (left) and as the tissue map a segmentation pipeline reads from it (right): cartilage, calcified cartilage, subchondral bone plate, trabecular bone and marrow. The map is where the numbers come from: cartilage and plate thickness, trabecular separation. Where the boundaries are drawn changes those numbers, so definitions decide what can be compared. Drag the divider to compare. Schematic, not data.</figcaption>
+    <figcaption data-scene="eeg" hidden><b>Fig. 1.</b> Eight channels of resting EEG over four seconds, drawn as raw traces (left) and as the time-frequency map each channel becomes (right), from 1&nbsp;Hz at the bottom of each strip to 30&nbsp;Hz at the top. Alpha near 10&nbsp;Hz is strongest at the back of the head; blinks are the slow bursts at the front. My dementia classifiers read their features from maps like these. With recordings like this one, we later showed that analysis choices alone can create a finding. Drag the divider to compare. Schematic, not data.</figcaption>
   </figure>
 </header>
 
@@ -419,8 +424,16 @@ footer {
 <section class="block" id="research" aria-labelledby="h-research">
   <h2 id="h-research">Research</h2>
   <div class="body">
-    <p>The approach has worked on brain function from EEG and on joint structure from high-resolution CT. It now targets cell aggregates and early embryos, whose mechanical state reports on their function and developmental potential but cannot be measured without handling or destroying them. Everything is built to be adopted, replicated, and extended by other groups.</p>
-    <p class="note">Three lines of work, in the order I took them up. All of them are still running.</p>
+    <div class="intro">
+      <p>This approach has shown how analysis choices alone can create a finding in brain EEG, and how definitions decide what can be compared in computed tomography of joints. In 3D cell aggregates, I am testing what brightfield can and cannot predict about their interior organisation. My forward programme asks three questions of any system:</p>
+      <ol>
+        <li>Does the image hold enough information?</li>
+        <li>Is a prediction read from the image, or filled in from training?</li>
+        <li>How much of a result is instrument and analysis rather than specimen?</li>
+      </ol>
+      <p>Trust and reproducibility have run through my work since my first EEG paper in 2019: methods built to be adopted, replicated, and tested by other groups.</p>
+    </div>
+    <p class="note">Three systems where I ask them, in the order I took them up. All are still running.</p>
   </div>
     <figure class="fig fig-lines">
       <div id="lines" role="img" aria-label="Timeline of the three lines of work"></div>
@@ -441,7 +454,7 @@ footer {
         <div>
           <h3>Joints and mineralised tissue</h3>
           <p class="place"><a href="https://biomedical.eng.unimelb.edu.au/integrative-cartilage">Integrative Cartilage Research Group</a> of Kathryn Stok, The University of Melbourne, Australia</p>
-          <p class="desc">Reproducible, high-throughput morphometry of bone, cartilage and the osteochondral interface from microCT, contrast-enhanced CT and synchrotron imaging, used to track coordinated tissue change in preclinical models of osteoarthritis. The collaboration with the University of Melbourne continues.</p>
+          <p class="desc">Reproducible, high-throughput morphometry of bone, cartilage and the osteochondral interface from microCT, contrast-enhanced CT and synchrotron imaging, used to track coordinated tissue change in preclinical models of osteoarthritis. A 2026 review in <i>Osteoarthritis and Cartilage</i> shows how differing definitions of the subchondral compartments keep studies from being compared, and recommends what to report. The collaboration with the University of Melbourne continues.</p>
         </div>
       </li>
       <li>
@@ -449,7 +462,7 @@ footer {
         <div>
           <h3>Cell aggregates and embryos</h3>
           <p class="place"><a href="https://biomech-lab.com/">Cell Mechanics Group</a> of Jeonghyun Kim, in the <a href="https://www.mech.kyushu-u.ac.jp/~biotherm/">Biothermal Engineering Laboratory</a>, Kyushu University, Japan</p>
-          <p class="desc">Label-free inference in 3D multicellular systems. Cell aggregates come first, because stains give the ground truth to test each prediction and find where it fails; the current work recovers F-actin and nuclei from unstained images. Human embryos are the target, since those meant for transfer can never be stained: there the work builds interpretable features of developmental timing and shape change from routine time-lapse imaging, toward predicting outcome. The first paper, a systematic review in <i>Materials Today Advances</i> (2027), finds that studies of scaffold-free 3D constructs acquire imaging richly but quantify it narrowly, so structural information is lost at feature extraction. This is the main programme now, supported by a JSPS Postdoctoral Fellowship.</p>
+          <p class="desc">Label-free inference in 3D multicellular systems. Cell aggregates come first, because stains give the ground truth to test each prediction and find where it fails; the current work tests what brightfield can and cannot predict about <span class="nw">F-actin</span> and nuclei. Human embryos are the fellowship's target, since those meant for transfer can never be stained: there the work builds interpretable features of developmental timing and shape change from routine time-lapse imaging, toward predicting outcome. The first paper, a systematic review in <i>Materials Today Advances</i> (2027), finds that studies of scaffold-free 3D constructs acquire imaging richly but quantify it narrowly, so structural information is lost at feature extraction. This is the work the JSPS Postdoctoral Fellowship supports.</p>
         </div>
       </li>
     </ol>
@@ -1189,8 +1202,8 @@ footer {
 
   const scenes = {
     aggregate: {
-      labels: ['Routine image', 'Gold standard'], scale: { frac: 0.144, text: '100 µm' },
-      aria: 'Schematic of a cell aggregate about 500 micrometres across. Left of the divider is a routine brightfield image; right of the divider is the stained section it stands in for. A scale bar marks 100 micrometres.',
+      labels: ['Brightfield image', 'Stained section'], scale: { frac: 0.144, text: '100 µm' },
+      aria: 'Schematic of a cell aggregate about 500 micrometres across. Left of the divider is a routine brightfield image; right of the divider is the stained section of the same aggregate. A scale bar marks 100 micrometres.',
       build(n) { imgA = brightfield(n); buildSection(n); drawSection(0); imgB = secCanvas; },
       tick(t) { drawSection(t); }
     },
